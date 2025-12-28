@@ -1,0 +1,41 @@
+# MMU/MPU 多任务实验配置菜单
+menu "多任务运行环境配置"
+
+    config TASK_COUNT
+        int "任务数量 (1-5)"
+        range 1 5
+        default 5
+        help
+            创建的任务数量，默认5个任务
+            修改此值后重新编译，程序会自动创建相应数量的任务
+
+    config TASK_STACK_SIZE
+        int "任务栈大小 (字节)"
+        default 4096
+        help
+            每个任务的栈大小，建议4096-8192字节
+            栈太小可能导致栈溢出，栈太大会浪费内存
+
+    config TASK_PRIORITY_BASE
+        int "基础优先级 (1-10)"
+        range 1 10
+        default 5
+        help
+            任务的基础优先级，实际优先级在此基础上调整
+            优先级越高，任务越优先执行
+
+    config QUEUE_SIZE
+        int "消息队列大小"
+        default 10
+        help
+            任务间消息队列的大小
+            队列满时，新消息将无法发送
+
+    config MONITOR_INTERVAL
+        int "监控间隔 (毫秒)"
+        default 5000
+        help
+            系统监控任务输出信息的间隔时间
+
+endmenu
+

@@ -1,0 +1,25 @@
+# Smart Display System Default Configuration
+# This file contains default values for the project
+# These values will be used if not set in sdkconfig
+
+# WiFi Configuration
+CONFIG_WIFI_SSID="YourWiFiSSID"
+CONFIG_WIFI_PASSWORD="YourWiFiPassword"
+
+# NTP Configuration
+CONFIG_NTP_SERVER="pool.ntp.org"
+
+# I2C and OLED Configuration
+CONFIG_I2C_FREQ_HZ=100000
+CONFIG_I2C_SDA_PIN=21
+CONFIG_I2C_SCL_PIN=22
+
+# Display Configuration
+CONFIG_PAGE_COUNT=4
+CONFIG_PAGE_SWITCH_INTERVAL=5000
+CONFIG_DISPLAY_UPDATE_INTERVAL=100
+
+# Data Update Configuration
+CONFIG_NTP_SYNC_INTERVAL=1
+CONFIG_WEATHER_UPDATE_INTERVAL=10
+

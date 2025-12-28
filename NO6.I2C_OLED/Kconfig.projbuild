@@ -1,0 +1,36 @@
+# I2C OLED实验配置菜单
+menu "I2C OLED实验配置"
+
+    config I2C_FREQ_HZ
+        int "I2C频率 (Hz)"
+        default 100000
+        help
+            I2C通信频率，常用值：
+            - 100000: 标准模式 (100kHz)
+            - 400000: 快速模式 (400kHz)
+            - 1000000: 快速模式+ (1MHz)
+            修改此值后重新编译，程序会自动使用新频率
+
+    config I2C_SDA_PIN
+        int "I2C SDA引脚号"
+        default 21
+        help
+            I2C数据线引脚，默认GPIO21
+            修改此值后需重新连接硬件
+
+    config I2C_SCL_PIN
+        int "I2C SCL引脚号"
+        default 22
+        help
+            I2C时钟线引脚，默认GPIO22
+            修改此值后需重新连接硬件
+
+    config OLED_UPDATE_INTERVAL
+        int "OLED更新间隔 (毫秒)"
+        default 1000
+        help
+            OLED显示内容更新间隔时间
+
+endmenu
+
+

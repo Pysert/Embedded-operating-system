@@ -1,0 +1,97 @@
+# Smart Display System Configuration Menu
+# This file defines configurable parameters in menuconfig
+
+menu "Smart Display System Configuration"
+
+    menu "WiFi Configuration"
+        config WIFI_SSID
+            string "WiFi SSID"
+            default "YourWiFiSSID"
+            help
+                WiFi network name (SSID) to connect to.
+                Modify this value and recompile to use a new WiFi name.
+        
+        config WIFI_PASSWORD
+            string "WiFi Password"
+            default "YourWiFiPassword"
+            help
+                WiFi network password.
+                Modify this value and recompile to use a new WiFi password.
+    endmenu
+    
+    menu "NTP Configuration"
+        config NTP_SERVER
+            string "NTP Server Address"
+            default "pool.ntp.org"
+            help
+                NTP time synchronization server address.
+                Common servers:
+                - pool.ntp.org (default)
+                - cn.pool.ntp.org (China)
+                - time.nist.gov
+    endmenu
+    
+    menu "I2C and OLED Configuration"
+        config I2C_FREQ_HZ
+            int "I2C Frequency (Hz)"
+            default 100000
+            help
+                I2C communication frequency.
+                Common values:
+                - 100000: Standard mode (100kHz)
+                - 400000: Fast mode (400kHz)
+        
+        config I2C_SDA_PIN
+            int "I2C SDA Pin Number"
+            default 21
+            help
+                I2C data line pin, default GPIO21
+        
+        config I2C_SCL_PIN
+            int "I2C SCL Pin Number"
+            default 22
+            help
+                I2C clock line pin, default GPIO22
+    endmenu
+    
+    menu "Display Configuration"
+        config PAGE_COUNT
+            int "Page Count"
+            range 2 8
+            default 4
+            help
+                Total number of display pages
+        
+        config PAGE_SWITCH_INTERVAL
+            int "Page Switch Interval (ms)"
+            range 1000 30000
+            default 5000
+            help
+                Time interval for automatic page switching (milliseconds)
+        
+        config DISPLAY_UPDATE_INTERVAL
+            int "Display Update Interval (ms)"
+            range 50 1000
+            default 100
+            help
+                Time interval for OLED display content update (milliseconds)
+    endmenu
+    
+    menu "Data Update Configuration"
+        config NTP_SYNC_INTERVAL
+            int "NTP Sync Interval (hours)"
+            range 1 24
+            default 1
+            help
+                Time interval for NTP time synchronization (hours)
+        
+        config WEATHER_UPDATE_INTERVAL
+            int "Weather Update Interval (minutes)"
+            range 1 60
+            default 10
+            help
+                Time interval for weather information update (minutes)
+    endmenu
+
+endmenu
+
